@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:jungle_leaves",
+    { "id": "dynamictrees:jungle_leaves", "required": false },
+    { "id": "dynamictrees:root_dirt", "required": false }
+  ]
+}

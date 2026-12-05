@@ -1,0 +1,55 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '1.0.23'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = "${mod_id}-${minecraft_version}"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+neoForge {
+    version = project.neo_version
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Optional-mod integration targets, taken straight from the tested modpack instance.
+    // All usages are runtime-guarded (ModList.isLoaded), so these are compileOnly.
+    compileOnly files(
+        "${modpack_dir}/SereneSeasons-neoforge-1.21.1-10.1.0.9.jar",
+        "${modpack_dir}/GlitchCore-neoforge-1.21.1-2.1.0.2.jar",
+        "${modpack_dir}/DistantHorizons-3.3.3-1.21.1-fabric-neoforge.jar",
+        "${modpack_dir}/SnowRealMagic-1.21.1-NeoForge-12.2.8.jar",
+        "${modpack_dir}/immersive_snow_reloaded-neoforge-1.2.6+1.21.1.jar",
+        "${modpack_dir}/Kiwi-1.21.1-NeoForge-15.8.7.jar",
+        "${modpack_dir}/snowundertrees-1.21.1-1.7.jar",
+        "${modpack_dir}/dhturbo-neoforge-1.21.1-1.6.0.jar"
+    )
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    // local variable tables for live debugging via JDI/DAP
+    options.debugOptions.debugLevel = 'source,lines,vars'
+}
+
+// Sodium API stubs are compile-time only; the real classes come from Sodium at runtime.
+jar {
+    exclude 'net/caffeinemc/**'
+}

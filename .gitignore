@@ -1,0 +1,20 @@
+# Gradle output and caches
+/.gradle/
+/build/
+
+# Minecraft development runs
+/run/
+/runs/
+/logs/
+/config/
+/trees/
+/hs_err_pid*.log
+/replay_pid*.log
+
+# Local IDE files
+/.idea/
+/.vscode/
+/.settings/
+/.classpath
+/.project
+*.iml

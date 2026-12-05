@@ -1,0 +1,25 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.immakingtools.sereneseasonsmultifix.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BlockStateSeasonRulesMixin",
+    "IsrChunkTickMixin",
+    "dh.DhSeasonalOcclusionMixin",
+    "PlayerChunkSenderMixin"
+  ],
+  "client": [
+    "ClientRenderShapeMixin",
+    "ForgeModelChunkRenderMixin",
+    "SodiumBlockRenderMixin",
+    "dh.DhColumnColorsMixin",
+    "dh.DhTintGetterMixin",
+    "dh.DhQuadTreeMixin",
+    "dh.DhSnowFaceMixin",
+    "dh.DhRenderSectionMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

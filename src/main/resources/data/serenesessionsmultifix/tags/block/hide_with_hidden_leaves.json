@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "dynamictrees:apple", "required": false },
+    { "id": "dynamictreesplus:maple_seedling", "required": false }
+  ]
+}

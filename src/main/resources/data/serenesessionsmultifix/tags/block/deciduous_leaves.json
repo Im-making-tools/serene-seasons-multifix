@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:oak_leaves",
+    "minecraft:birch_leaves",
+    "minecraft:acacia_leaves",
+    "minecraft:dark_oak_leaves",
+    "minecraft:mangrove_leaves",
+    "minecraft:cherry_leaves",
+    "minecraft:azalea_leaves",
+    "minecraft:flowering_azalea_leaves",
+    { "id": "dynamictrees:oak_leaves", "required": false },
+    { "id": "dynamictrees:birch_leaves", "required": false },
+    { "id": "dynamictrees:acacia_leaves", "required": false },
+    { "id": "dynamictrees:dark_oak_leaves", "required": false },
+    { "id": "dynamictrees:cherry_leaves", "required": false }
+  ]
+}
