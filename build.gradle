@@ -1,9 +1,16 @@
+import java.nio.file.Files
+
 plugins {
     id 'java-library'
     id 'net.neoforged.moddev' version '1.0.23'
 }
 
-version = mod_version
+version = providers.gradleProperty('mod_version').orElse(providers.exec {
+    workingDir projectDir
+    commandLine 'git', 'describe', '--tags', '--long', '--match', 'v0.1', '--match', 'v0.1.0'
+}.standardOutput.asText.map { description ->
+    "0.1.${description.trim().split('-')[1]}".toString()
+}).get()
 group = mod_group_id
 
 base {
@@ -24,6 +31,13 @@ neoForge {
     }
 }
 
+processResources {
+    inputs.property 'modVersion', project.version
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(modVersion: project.version)
+    }
+}
+
 repositories {
     mavenCentral()
 }
@@ -34,12 +48,12 @@ dependencies {
     compileOnly files(
         "${modpack_dir}/SereneSeasons-neoforge-1.21.1-10.1.0.9.jar",
         "${modpack_dir}/GlitchCore-neoforge-1.21.1-2.1.0.2.jar",
-        "${modpack_dir}/DistantHorizons-3.3.3-1.21.1-fabric-neoforge.jar",
+        "${modpack_dir}/DistantHorizons-3.4.0-1.21.1-fabric-neoforge.jar",
         "${modpack_dir}/SnowRealMagic-1.21.1-NeoForge-12.2.8.jar",
-        "${modpack_dir}/immersive_snow_reloaded-neoforge-1.2.6+1.21.1.jar",
+        "${modpack_dir}/immersive_snow_reloaded-neoforge-1.2.7+1.21.1.jar",
         "${modpack_dir}/Kiwi-1.21.1-NeoForge-15.8.7.jar",
         "${modpack_dir}/snowundertrees-1.21.1-1.7.jar",
-        "${modpack_dir}/dhturbo-neoforge-1.21.1-1.6.0.jar"
+        "${modpack_dir}/dhturbo-neoforge-1.21.1-1.6.3.jar"
     )
 }
 
@@ -54,5 +68,15 @@ jar {
     exclude 'net/caffeinemc/**'
     into('META-INF') {
         from 'LICENSE', 'NOTICE'
+    }
+    def latestJar = destinationDirectory.file("${archiveBaseName.get()}-latest.jar")
+    outputs.file(latestJar)
+    doLast {
+        def link = latestJar.get().asFile.toPath()
+        if (Files.exists(link) && !Files.isSymbolicLink(link)) {
+            throw new GradleException("Refusing to replace non-symlink ${link}")
+        }
+        Files.deleteIfExists(link)
+        Files.createSymbolicLink(link, archiveFile.get().asFile.toPath().fileName)
     }
 }

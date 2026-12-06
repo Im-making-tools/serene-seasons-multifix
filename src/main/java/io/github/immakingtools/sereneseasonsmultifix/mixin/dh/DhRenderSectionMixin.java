@@ -7,6 +7,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import com.pockyl.dhturbo.client.RenderSectionContent;
+import com.seibel.distanthorizons.api.interfaces.render.renderDef.AbstractDhApiRenderDefinition;
 import com.seibel.distanthorizons.core.dataObjects.fullData.sources.FullDataSourceV2;
 import com.seibel.distanthorizons.core.dataObjects.render.bufferBuilding.LodBufferContainer;
 import com.seibel.distanthorizons.core.dataObjects.render.bufferBuilding.LodQuadBuilder;
@@ -14,6 +15,7 @@ import com.seibel.distanthorizons.core.enums.EDhDirection;
 import com.seibel.distanthorizons.core.file.fullDatafile.V2.FullDataSourceProviderV2;
 import com.seibel.distanthorizons.core.render.QuadTree.LodRenderSection;
 import com.seibel.distanthorizons.core.wrapperInterfaces.world.IClientLevelWrapper;
+import com.seibel.distanthorizons.coreapi.DependencyInjection.OverrideInjector;
 import io.github.immakingtools.sereneseasonsmultifix.LodColumnSeason;
 import io.github.immakingtools.sereneseasonsmultifix.LodRefresh;
 import net.neoforged.fml.ModList;
@@ -35,8 +37,8 @@ import java.util.function.BiConsumer;
 abstract class DhRenderSectionMixin implements LodRefresh.RenderSection {
     @Shadow @Final private IClientLevelWrapper clientLevelWrapper;
     @Shadow @Final public long pos;
-    @Shadow public boolean renderDataDirty;
-    @Shadow public LodBufferContainer renderBufferContainer;
+    @Shadow public volatile boolean renderDataDirty;
+    @Shadow public volatile LodBufferContainer renderBufferContainer;
     @Shadow public abstract boolean uploadRenderDataToGpuAsync();
 
     @Unique private volatile long serenesm$revision;
@@ -171,6 +173,10 @@ abstract class DhRenderSectionMixin implements LodRefresh.RenderSection {
                 serenesm$revision = view == null ? 0 : view.revision();
                 serenesm$retained = null;
             }
+        } else if (candidate.isIncompatibleWith(OverrideInjector.INSTANCE.get(AbstractDhApiRenderDefinition.class))) {
+            // DH 3.4 can switch vertex formats while a mesh is being built.
+            renderDataDirty = true;
+            candidate.close();
         } else if (!renderDataDirty && renderBufferContainer == retained && LodRefresh.isCurrentView(clientLevelWrapper, view)
                 && candidate.buffersUploaded) {
             renderBufferContainer = candidate;

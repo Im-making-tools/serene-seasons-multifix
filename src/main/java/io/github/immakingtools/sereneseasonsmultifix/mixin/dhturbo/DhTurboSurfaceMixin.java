@@ -22,9 +22,10 @@ public abstract class DhTurboSurfaceMixin {
             require = 1,
             method = "snowLayerOn",
             at = @At(value = "INVOKE",
-                    target = "Lnet/minecraft/world/level/biome/Biome;coldEnoughToSnow(Lnet/minecraft/core/BlockPos;)Z"))
-    private static boolean serenesm$seasonalSnow(Biome biome, BlockPos pos, Operation<Boolean> original,
-                                                 @Local(argsOnly = true) Holder<Biome> climate) {
+                    target = "Lcom/pockyl/dhturbo/world/version/WorldgenApi;coldEnoughToSnow(Lnet/minecraft/world/level/biome/Biome;Lnet/minecraft/core/BlockPos;I)Z",
+                    remap = false))
+    private static boolean serenesm$seasonalSnow(Biome biome, BlockPos pos, int seaLevel,
+                                                 Operation<Boolean> original, @Local(argsOnly = true) Holder<Biome> climate) {
         return DhTurboSeasons.coldHere(climate, pos, false);
     }
 }

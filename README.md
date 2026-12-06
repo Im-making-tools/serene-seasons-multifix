@@ -30,10 +30,10 @@ The client rebuilds visible meshes in batches from those same columns. It doesnâ
 | Mod | What Multifix supports |
 | --- | --- |
 | Serene Seasons | Required. Drives the seasonal refresh; tested with 10.1.0.9. |
-| Distant Horizons | The 3.3 series, tested with 3.3.3. Refreshes visible LOD colors, snow, ice, and leaf visibility. |
-| Turbo for Distant Horizons | Optional; tested with 1.6.0 alongside DH 3.3.3. Supports seasonal refreshes of Turbo-rendered LODs. |
+| Distant Horizons | Requires the 3.4 series if installed. Refreshes visible LOD colors, snow, ice, and leaf visibility. |
+| Turbo for Distant Horizons | Optional; use 1.6.3 with DH 3.4.0. Supports seasonal refreshes of Turbo-rendered LODs. |
 | Snow Real Magic | The 12.x series, tested with 12.2.8. Uses snowy variants where the mod allows them. |
-| Immersive Snow Reloaded | Tested with 1.2.6. Multifix handles its chunk snow/ice processing by default to avoid unsafe chunk loads. |
+| Immersive Snow Reloaded | Compatible with 1.2.7. Multifix handles its chunk snow/ice processing by default to avoid unsafe chunk loads. |
 | Snow Under Trees | Tested with 1.7. Includes under-canopy snow in Distant Horizons where the biome and mod settings allow it. |
 | Dynamic Trees and Dynamic Trees Plus | Deciduous leaves are supported where these mods use vanilla leaves or leaves recognized by Multifix. |
 | Sodium | Includes a client rendering hook for Sodium 0.8.x; tested with 0.8.14 beta 3. |

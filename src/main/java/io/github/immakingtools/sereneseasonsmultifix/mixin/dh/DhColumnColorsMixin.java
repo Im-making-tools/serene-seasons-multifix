@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.sugar.Local;
+import com.seibel.distanthorizons.api.interfaces.render.renderDef.AbstractDhApiRenderDefinition;
 import com.seibel.distanthorizons.core.dataObjects.fullData.sources.FullDataSourceV2;
 import com.seibel.distanthorizons.core.dataObjects.render.ColumnRenderSource;
 import com.seibel.distanthorizons.core.wrapperInterfaces.block.IBlockStateWrapper;
@@ -22,20 +23,22 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class DhColumnColorsMixin {
     @WrapMethod(method = "transformFullDataToRenderSource")
     private static ColumnRenderSource serenesm$captureSeason(FullDataSourceV2 source, IClientLevelWrapper level,
+                                                            AbstractDhApiRenderDefinition renderer,
                                                             Operation<ColumnRenderSource> original) {
-        if (source == null || level == null) return original.call(source, level);
+        if (source == null || level == null) return original.call(source, level, renderer);
         LodColumnSeason column = LodColumnSeason.current();
         try {
             column.beginTile(source, level);
-            return original.call(source, level);
+            return original.call(source, level, renderer);
         } finally {
             column.endTile();
         }
     }
 
     @ModifyVariable(method = "updateOrReplaceRenderDataViewColumnWithFullDataColumn",
-            at = @At("HEAD"), argsOnly = true, index = 5)
+            at = @At("HEAD"), argsOnly = true, index = 6)
     private static LongArrayList serenesm$prepareColumn(LongArrayList full, IClientLevelWrapper level,
+                                                       AbstractDhApiRenderDefinition renderer,
                                                        FullDataSourceV2 source, int x, int z) {
         // DH uses a zero sentinel for absent columns, including unused neighbor interiors.
         // It must not be interpreted as palette ID 0.
@@ -45,7 +48,7 @@ abstract class DhColumnColorsMixin {
 
     @ModifyExpressionValue(method = "setRenderColumnView", at = @At(value = "INVOKE", target =
             "Lcom/seibel/distanthorizons/core/dataObjects/fullData/FullDataPointIdMap;getBlockStateWrapper(I)Lcom/seibel/distanthorizons/core/wrapperInterfaces/block/IBlockStateWrapper;"))
-    private static IBlockStateWrapper serenesm$projectSeason(IBlockStateWrapper wrapper, @Local long packed,
+    private static IBlockStateWrapper serenesm$projectSeason(IBlockStateWrapper wrapper, @Local(index = 27) long packed,
                                                              @Local(index = 26) int run) {
         return LodColumnSeason.current().project(wrapper, packed, run);
     }
@@ -62,9 +65,9 @@ abstract class DhColumnColorsMixin {
         LodColumnSeason.current().invalidPalette();
     }
 
-    @ModifyExpressionValue(method = "applyTextureSetIds", at = @At(value = "INVOKE", ordinal = 0, target =
+    @ModifyExpressionValue(method = "applyTopBlockData", at = @At(value = "INVOKE", ordinal = 0, target =
             "Lcom/seibel/distanthorizons/core/dataObjects/fullData/FullDataPointIdMap;getBlockStateWrapper(I)Lcom/seibel/distanthorizons/core/wrapperInterfaces/block/IBlockStateWrapper;"))
-    private static IBlockStateWrapper serenesm$projectTexture(IBlockStateWrapper wrapper, @Local(index = 12) int run) {
+    private static IBlockStateWrapper serenesm$projectTopBlock(IBlockStateWrapper wrapper, @Local(index = 16) int run) {
         return LodColumnSeason.current().texture(wrapper, run);
     }
 }

@@ -17,7 +17,7 @@ abstract class DhSeasonalOcclusionMixin {
     // VISUALLY_EQUAL folds an enclosed run into the run above. Seasonal cover cannot
     // permanently occlude its support: thawing or hiding it will expose that material.
     // This is the storage culler only, not renderer opacity or Minecraft lighting.
-    @WrapOperation(method = "isTranslucent", at = @At(value = "INVOKE", target =
+    @WrapOperation(method = "isSeeThrough", at = @At(value = "INVOKE", target =
             "Lcom/seibel/distanthorizons/core/wrapperInterfaces/block/IBlockStateWrapper;getOpacity()I"))
     private static int serenesm$storageOpacity(IBlockStateWrapper wrapper, Operation<Integer> original) {
         int opacity = original.call(wrapper);

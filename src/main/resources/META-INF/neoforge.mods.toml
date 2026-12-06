@@ -5,7 +5,7 @@ issueTrackerURL = "https://github.com/Im-making-tools/serene-seasons-multifix"
 
 [[mods]]
 modId = "serenesessionsmultifix"
-version = "1.0.0"
+version = "${modVersion}"
 displayName = "Serene Seasons Multifix"
 displayTest = "IGNORE_ALL_VERSION"
 description = '''
@@ -47,7 +47,14 @@ side = "BOTH"
 [[dependencies.serenesessionsmultifix]]
 modId = "distanthorizons"
 type = "optional"
-versionRange = "[3.3,)"
+versionRange = "[3.4,3.5)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.serenesessionsmultifix]]
+modId = "dhturbo"
+type = "optional"
+versionRange = "[1.6.3,)"
 ordering = "AFTER"
 side = "BOTH"
 
