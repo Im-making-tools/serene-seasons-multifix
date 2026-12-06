@@ -52,4 +52,7 @@ tasks.withType(JavaCompile).configureEach {
 // Sodium API stubs are compile-time only; the real classes come from Sodium at runtime.
 jar {
     exclude 'net/caffeinemc/**'
+    into('META-INF') {
+        from 'LICENSE', 'NOTICE'
+    }
 }
